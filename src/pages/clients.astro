@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { CLIENTS, STATS, INDUSTRIES, img, P } from '../data/site';
+---
+<Base title="Our Clients" active="clients" image={P.officeHall}
+  description="Metro Facility Management serves government bodies, PSUs, hospitals, banks, hotels and enterprises including AIIMS, BHEL, SBI, FCI and India Post.">
+  <PageHero title="Trusted by institutions that can't afford downtime." kicker="Our clients" image={P.officeHall} crumbs={[{ label: 'Clients' }]}
+    text="Government institutions, PSUs, hospitals, banks, hotels and private enterprises rely on Metro every single day." />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {CLIENTS.map((c) => (
+          <div class="group grid h-40 place-items-center rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition duration-500 hover:-translate-y-1 hover:border-brand-400/40 hover:bg-white" data-reveal="zoom">
+            <span class="grid h-full w-full place-items-center rounded-2xl bg-white p-4 transition group-hover:bg-transparent">
+              <img src={c.logo} alt={c.name} title={c.name} class="max-h-16 w-auto object-contain" loading="lazy" />
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-white/5 bg-ink-900/50">
+    <div class="wrap grid grid-cols-2 gap-y-10 py-16 lg:grid-cols-4">
+      {STATS.map((s) => (
+        <div class="text-center" data-reveal><p class="font-display text-5xl font-extrabold text-white"><span data-count={s.value}>{s.value.toLocaleString('en-IN')}</span><span class="text-gold">{s.suffix}</span></p><p class="mt-2 text-mist">{s.label}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center" data-reveal><span class="kicker justify-center">Sectors</span><h2 class="h-section mt-6">Experience across <span class="text-brand">every sector.</span></h2></div>
+      <div class="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-3">
+        {INDUSTRIES.map((ind) => (
+          <div class="group relative h-56 overflow-hidden rounded-3xl sm:h-64" data-reveal="zoom">
+            <img src={img(ind.img, 800)} alt={ind.name} class="img-cover transition duration-[1.2s] group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/30 to-transparent"></div>
+            <h3 class="absolute bottom-5 left-5 text-lg font-semibold sm:text-2xl">{ind.name}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { SERVICES, SITE, img, srcset, type Service } from '../../data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const others = SERVICES.filter((o) => o.slug !== s.slug);
+const url = `${SITE.url}/services/${s.slug}/`;
+const schema = [
+  { '@type': 'Service', name: s.title, serviceType: s.title, description: s.intro, url, areaServed: { '@type': 'City', name: 'Nagpur' },
+    provider: { '@id': SITE.url + '/#business' },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: s.title, itemListElement: s.items.map((it) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: it.name, description: it.text } })) } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: SITE.url + '/services/' },
+    { '@type': 'ListItem', position: 3, name: s.title, item: url } ] },
+];
+const ctas: Record<string, { title: string; text: string; wa: string }> = {
+  security: { title: 'Need guards on site <span class="text-brand">this week?</span>', text: 'Tell us the site, shifts and number of guards. We will survey your premises and send a clear proposal within 24 hours.', wa: 'Hello Metro, I would like a quote for Security Services.' },
+  housekeeping: { title: 'Want a cleaner, healthier <span class="text-brand">workplace?</span>', text: 'Share your area and timings. We will plan the right team, machines and checklist for your site.', wa: 'Hello Metro, I would like a quote for Housekeeping Services.' },
+  'pest-control': { title: 'Pests troubling <span class="text-brand">your premises?</span>', text: 'Book an inspection. Our technician will identify the problem and recommend a one-time or annual treatment plan.', wa: 'Hello Metro, I would like to book a pest control inspection.' },
+  staffing: { title: 'Need the right people, <span class="text-brand">fast?</span>', text: 'Tell us the roles, headcount and start date. We handle sourcing, payroll, PF and ESIC.', wa: 'Hello Metro, I would like a quote for Manpower & Staffing.' },
+};
+---
+<Base title={`${s.title} in Nagpur`} active="services" image={s.hero} description={`${s.short} ${s.intro}`} schema={schema} cta={{ ...ctas[s.slug], href: '#quote' }}>
+  <PageHero split={s.slug === 'security'} title={s.title} kicker={s.kicker} image={s.hero} text={s.short} crumbs={[{ label: 'Services', href: '/services/' }, { label: s.title }]} />
+
+  <section class="section">
+    <div class="wrap grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div data-reveal>
+          <span class="kicker">Overview</span>
+          <p class="mt-6 text-2xl font-medium leading-relaxed text-white sm:text-3xl">{s.intro}</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2">
+          {s.items.map((it) => (
+            <div class="group overflow-hidden rounded-3xl border border-white/10 bg-ink-900" data-reveal>
+              <div class="h-56 overflow-hidden"><img src={img(it.img, 800)} srcset={srcset(it.img, [400, 800, 1100])} sizes="(min-width:1024px) 30vw, 100vw" alt={it.name} class="img-cover transition duration-[1.2s] group-hover:scale-110" loading="lazy" /></div>
+              <div class="p-6"><h3 class="text-xl font-semibold">{it.name}</h3><p class="mt-2 text-sm leading-relaxed text-mist">{it.text}</p></div>
+            </div>
+          ))}
+        </div>
+
+        <div class="glass mt-14 p-8" data-reveal>
+          <h3 class="text-2xl font-bold">What you get with <span class="text-brand">Metro</span></h3>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+            {s.benefits.map((b) => <li class="flex items-center gap-3 text-slate-200"><span class="grid h-8 w-8 place-items-center rounded-full bg-brand-400 text-ink-950"><Icon name="check" class="h-4 w-4" /></span>{b}</li>)}
+          </ul>
+        </div>
+
+        <div class="mt-14" data-reveal>
+          <h3 class="text-xl font-semibold">Explore other services</h3>
+          <div class="mt-5 grid gap-4 sm:grid-cols-3">
+            {others.map((o) => (
+              <a href={`/services/${o.slug}/`} class="card group flex items-center gap-3 p-5 transition hover:border-brand-400/40">
+                <span class="icon-ring h-11 w-11"><Icon name={o.icon} class="h-5 w-5" /></span>
+                <span class="text-sm font-semibold text-white">{o.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="lg:sticky lg:top-28" id="quote"><EnquiryForm service={s.title} title={`Get a quote for ${s.title.toLowerCase()}`} /></div>
+      </aside>
+    </div>
+  </section>
+</Base>

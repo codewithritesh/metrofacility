@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { serviceOptions, wa } from '../data/site';
+interface Props { service?: string; title?: string; formName?: string }
+const { service = '', title = 'Request a free quote', formName = 'enquiry' } = Astro.props;
+---
+<form name={formName} method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_website"
+  class="glass relative overflow-hidden p-7 sm:p-10" novalidate data-validate>
+  <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand-400/10 blur-3xl"></div>
+  <input type="hidden" name="form-name" value={formName} />
+  <p hidden><label>Leave this empty <input name="company_website" /></label></p>
+  <h3 class="relative text-2xl font-bold sm:text-3xl">{title}</h3>
+  <p class="relative mt-2 text-sm text-mist">Reply within 24 hours · Free site survey · No obligation</p>
+
+  <div class="relative mt-8 grid gap-5 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label class="field-label" for={`${formName}-name`}>Full name *</label>
+      <input id={`${formName}-name`} name="name" required minlength="2" maxlength="120" autocomplete="name" class="field" placeholder="Your name" />
+    </div>
+    <div>
+      <label class="field-label" for={`${formName}-phone`}>Mobile number *</label>
+      <input id={`${formName}-phone`} name="phone" type="tel" required inputmode="tel" pattern="[0-9+\s\-]{10,15}" minlength="10" maxlength="15" autocomplete="tel" class="field" placeholder="10-digit mobile" />
+    </div>
+    <div>
+      <label class="field-label" for={`${formName}-email`}>Email</label>
+      <input id={`${formName}-email`} name="email" type="email" maxlength="160" autocomplete="email" class="field" placeholder="you@company.com" />
+    </div>
+    <div>
+      <label class="field-label" for={`${formName}-service`}>Service needed *</label>
+      <select id={`${formName}-service`} name="service" required class="field">
+        <option value="">Select a service</option>
+        {serviceOptions.map((o) => <option selected={o === service}>{o}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="field-label" for={`${formName}-city`}>City / location</label>
+      <input id={`${formName}-city`} name="city" maxlength="80" class="field" placeholder="e.g. Nagpur" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="field-label" for={`${formName}-msg`}>Requirement</label>
+      <textarea id={`${formName}-msg`} name="message" rows="3" maxlength="2000" class="field" placeholder="e.g. 6 guards for a factory, 24×7 shifts"></textarea>
+    </div>
+  </div>
+  <button type="submit" class="btn-brand relative mt-8 w-full"><span data-label>Send enquiry</span><Icon name="arrow" class="h-4 w-4" /></button>
+  <p class="consent">By sending this form you agree to our <a href="/privacy-policy/">Privacy Policy</a>. We use your details only to reply to your enquiry.</p>
+  <p class="relative mt-3 text-center text-sm text-mist">Prefer WhatsApp? <a href={wa(service ? `Hello Metro, I would like a quote for ${service}.` : 'Hello Metro, I would like a free quote.')} target="_blank" rel="noopener" class="font-semibold text-[#25D366] hover:underline">Chat on WhatsApp</a></p>
+</form>

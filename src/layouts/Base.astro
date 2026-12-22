@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer, { type Cta } from '../components/Footer.astro';
+import MetroBot from '../components/MetroBot.astro';
+import { SITE, P } from '../data/site';
+
+interface Props { title?: string; description?: string; active?: string; image?: string; noindex?: boolean; hideCta?: boolean; cta?: Cta; schema?: object[] }
+const {
+  title = '',
+  description = 'Metro Facility Management, Nagpur: pest control specialists (cockroach, termite, rodent, mosquito, bed bug) plus ISO 9001:2015 certified security, housekeeping and manpower services for homes, businesses, hospitals and government.',
+  active = '', image = P.guardEntrance, noindex = false, hideCta = false, cta, schema = [],
+} = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Pest Control, Security & Housekeeping Services in Nagpur`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+void image;
+const ogImage = SITE.url + '/img/og-image.jpg';
+const ld = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: SITE.name, url: SITE.url,
+  '@id': SITE.url + '/#business', logo: SITE.url + '/img/logo-white-bg.png', image: ogImage, email: SITE.email,
+  telephone: SITE.phones.map((p) => p.replace(/\s/g, '').replace(/^0/, '+91')),
+  address: { '@type': 'PostalAddress', streetAddress: '507, Anand Nagar, Near Sakkardara Police Station', addressLocality: 'Nagpur', addressRegion: 'MH', postalCode: '440024', addressCountry: 'IN' },
+  areaServed: 'India', openingHours: 'Mo-Sa 09:00-19:00',
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#04060b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/img/favicon.ico" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  {schema.map((sc) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...sc })} />)}
+</head>
+<body class="min-h-screen overflow-x-hidden">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-brand-400 focus:px-5 focus:py-2 focus:text-ink-950">Skip to content</a>
+  <div id="progress" class="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-brand-300 to-brand-600"></div>
+  <Header active={active} />
+  <main id="main"><slot /></main>
+  <Footer hideCta={hideCta} cta={cta} />
+  <MetroBot />
+  <script>import '../scripts/main.ts';</script>
+</body>
+</html>

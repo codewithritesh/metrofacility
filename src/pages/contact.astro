@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE, tel, wa, P } from '../data/site';
+---
+<Base title="Contact Us" active="contact" image={P.officeGlass} hideCta
+  description="Contact Metro Facility Management, Nagpur for security, housekeeping, pest control and staffing. Call, WhatsApp or send an enquiry.">
+  <PageHero title="Let's talk about your site." kicker="Contact" image={P.officeGlass} crumbs={[{ label: 'Contact' }]}
+    text="Call, WhatsApp or send the form — we respond within 24 hours, usually much sooner." />
+
+  <section id="quote" class="section scroll-mt-24">
+    <div class="wrap grid gap-12 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-5">
+        <div class="card p-6" data-reveal>
+          <div class="flex gap-4"><span class="icon-ring h-12 w-12 shrink-0"><Icon name="phone" class="h-6 w-6" /></span>
+            <div><h3 class="font-semibold">Call us</h3><div class="mt-2 grid gap-1 text-mist">{SITE.phones.map((p) => <a href={tel(p)} class="hover:text-brand-300">{p}</a>)}</div></div></div>
+        </div>
+        <a href={wa('Hello Metro')} target="_blank" rel="noopener" class="card group flex gap-4 p-6 transition hover:border-[#25D366]/50" data-reveal>
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#25D366]/15 text-[#25D366]"><Icon name="whatsapp" class="h-6 w-6" /></span>
+          <div><h3 class="font-semibold">WhatsApp</h3><p class="mt-2 text-mist group-hover:text-white">Chat with us instantly →</p></div>
+        </a>
+        <div class="card p-6" data-reveal>
+          <div class="flex gap-4"><span class="icon-ring h-12 w-12 shrink-0"><Icon name="mail" class="h-6 w-6" /></span>
+            <div><h3 class="font-semibold">Email</h3><a href={`mailto:${SITE.email}`} class="mt-2 block break-all text-mist hover:text-brand-300">{SITE.email}</a></div></div>
+        </div>
+        <div class="card p-6" data-reveal>
+          <div class="flex gap-4"><span class="icon-ring h-12 w-12 shrink-0"><Icon name="pin" class="h-6 w-6" /></span>
+            <div><h3 class="font-semibold">Head office</h3><p class="mt-2 text-mist">{SITE.address}</p><p class="mt-2 text-sm text-mist">{SITE.hours}</p></div></div>
+        </div>
+      </div>
+      <div class="lg:col-span-7" data-reveal="right"><EnquiryForm title="Send us your requirement" /></div>
+    </div>
+  </section>
+
+  <section class="wrap pb-24">
+    <div class="overflow-hidden rounded-3xl border border-white/10" data-reveal>
+      <iframe src={SITE.mapEmbed} title="Metro Facility Management office location" class="h-[420px] w-full border-0 grayscale invert-[.92] hue-rotate-180" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</Base>

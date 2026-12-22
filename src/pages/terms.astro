@@ -1,0 +1,28 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { SITE } from '../data/site';
+---
+<LegalPage title="Terms of Use" updated="December 2026" description="Terms for using the Metro Facility Management website.">
+  <p>By using this website you agree to these terms. If you do not agree, please do not use the site.</p>
+
+  <h2>1. About the information</h2>
+  <p>The content on this website describes our services in general terms. Exact scope, staffing, pricing and timelines are confirmed only in a written proposal or agreement signed by both parties.</p>
+
+  <h2>2. Quotes and enquiries</h2>
+  <p>Sending an enquiry does not create a contract. Any figures shared before a site survey are indicative.</p>
+
+  <h2>3. Job applications</h2>
+  <p>Applying through this website does not guarantee a job. We never ask candidates for money for a job offer. If anyone asks you for payment in Metro's name, please report it to us.</p>
+
+  <h2>4. Use of the site</h2>
+  <p>Please do not misuse the website, send false information or try to disrupt it. Logos and content on this site belong to {SITE.name} or their respective owners and may not be copied without permission.</p>
+
+  <h2>5. Links</h2>
+  <p>Links to other websites (such as WhatsApp or Google Maps) are provided for convenience. We are not responsible for their content.</p>
+
+  <h2>6. Governing law</h2>
+  <p>These terms are governed by the laws of India. Courts in Nagpur, Maharashtra will have jurisdiction.</p>
+
+  <h2>7. Contact</h2>
+  <p>Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalPage>

@@ -1,0 +1,187 @@
+---
+/**
+ * Metro Bot: a small guide robot (original artwork) that points visitors to the right place.
+ * - Shows one short tip per section as you scroll (sections marked with data-bot="...").
+ * - Tap it for a quick menu: quote, services, jobs, WhatsApp, call.
+ * - "Hide" keeps it closed for the rest of the visit.
+ */
+import { SITE, tel, wa, CTA } from '../data/site';
+const path = Astro.url.pathname;
+// One message per page, shown every time a page opens (desktop and phone).
+const tips: [string, string][] = [
+  ['/services/pest-control', 'You are on Pest Control 🪳 Cockroaches, termites or rats? Book a free inspection with the form on this page.'],
+  ['/services/security', 'You are on Security Services 🛡️ Need guards? Tell us the site and shifts in the form. We reply within 24 hours.'],
+  ['/services/housekeeping', 'You are on Housekeeping ✨ Share your area and timings in the form, and we will plan the right team.'],
+  ['/services/staffing', 'You are on Manpower & Staffing 👥 Tell us the roles and headcount in the form. We handle payroll, PF and ESIC.'],
+  ['/services', 'All our services are here. Pest control is our specialty. Tap any card to see the details.'],
+  ['/about', 'This is our story 🏢 Scroll down to see our certificates and why clients trust Metro.'],
+  ['/clients', 'These organisations trust Metro. Want the same service? Tap me for a free quote.'],
+  ['/careers', 'Looking for a job? 👷 Tap “Apply on WhatsApp”. It takes just 1 minute.'],
+  ['/contact', 'Fill the form or call us 📞 Our team replies within 24 hours.'],
+  ['/privacy-policy', 'This page explains how we keep your details safe. Questions? Email us anytime.'],
+  ['/terms', 'These are the website terms. Need help? Tap me and I will guide you.'],
+  ['/thank-you', 'Thank you! 🙏 Our team will contact you soon. You can also chat with us on WhatsApp.'],
+  ['/404', 'Oops, this page is missing. Tap me and I will take you to the right place.'],
+];
+const pageTip = path === '/' || path === ''
+  ? 'Namaste! 👋 I am Metro Bot. We do pest control, security and housekeeping. Scroll down or tap me to find what you need.'
+  : (tips.find(([p]) => path.startsWith(p))?.[1] ?? 'Not sure where to go? Tap me and I will guide you.');
+---
+<div id="metro-bot" class="mbot" data-page-tip={pageTip} hidden>
+  <div class="mbot-bubble" role="status" aria-live="polite">
+    <button type="button" class="mbot-x" aria-label="Close tip" data-bot-close-tip>×</button>
+    <p data-bot-text></p>
+  </div>
+
+  <nav class="mbot-menu" id="mbot-menu" aria-label="Metro Bot quick menu" hidden>
+    <p class="mbot-menu-title">How can I help?</p>
+    <a href="/services/pest-control/#quote"><span>🪳</span>Book pest control</a>
+    <a href="/contact/#quote"><span>📝</span>{CTA}</a>
+    <a href="/services/"><span>🛡️</span>View our services</a>
+    <a href="/careers/"><span>👷</span>Find a job</a>
+    <a href={wa('Hello Metro, I have an enquiry.')} target="_blank" rel="noopener"><span>💬</span>Chat on WhatsApp</a>
+    <a href={tel(SITE.phones[0])}><span>📞</span>Call {SITE.phones[0]}</a>
+    <button type="button" class="mbot-hide" data-bot-hide>Hide Metro Bot</button>
+  </nav>
+
+  <button type="button" class="mbot-btn" aria-label="Open Metro Bot menu" aria-expanded="false" aria-controls="mbot-menu" data-bot-toggle>
+    <svg viewBox="0 0 120 130" class="mbot-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="mb-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff" /><stop offset="1" stop-color="#c9d8f0" /></linearGradient>
+        <linearGradient id="mb-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1730" /><stop offset="1" stop-color="#04060b" /></linearGradient>
+        <radialGradient id="mb-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2684ff" stop-opacity=".55" /><stop offset="1" stop-color="#2684ff" stop-opacity="0" /></radialGradient>
+      </defs>
+      <ellipse cx="60" cy="124" rx="30" ry="5" fill="#000" opacity=".35" class="mbot-shadow" />
+      <g class="mbot-float">
+        <!-- antenna -->
+        <line x1="60" y1="20" x2="60" y2="8" stroke="#9fb4d6" stroke-width="3" stroke-linecap="round" />
+        <circle cx="60" cy="7" r="5" fill="#f3bd57" class="mbot-bulb" />
+        <!-- head -->
+        <rect x="22" y="18" width="76" height="58" rx="22" fill="url(#mb-body)" />
+        <rect x="30" y="28" width="60" height="38" rx="16" fill="url(#mb-visor)" />
+        <g class="mbot-eyes">
+          <rect x="42" y="38" width="10" height="16" rx="5" fill="#5fd0ff" class="mbot-eye" />
+          <rect x="68" y="38" width="10" height="16" rx="5" fill="#5fd0ff" class="mbot-eye" />
+        </g>
+        <path d="M52 59 Q60 64 68 59" stroke="#5fd0ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8" />
+        <rect x="16" y="38" width="8" height="18" rx="4" fill="#2684ff" />
+        <rect x="96" y="38" width="8" height="18" rx="4" fill="#2684ff" />
+        <!-- body -->
+        <rect x="36" y="80" width="48" height="34" rx="14" fill="url(#mb-body)" />
+        <circle cx="60" cy="96" r="10" fill="url(#mb-glow)" />
+        <path d="M60 89 l6 3 v5 c0 4-3 6-6 7 c-3-1-6-3-6-7 v-5 z" fill="#2684ff" />
+        <!-- arms -->
+        <rect x="22" y="84" width="12" height="24" rx="6" fill="#c9d8f0" />
+        <g class="mbot-wave"><rect x="86" y="70" width="12" height="26" rx="6" fill="#c9d8f0" /></g>
+      </g>
+    </svg>
+    <span class="mbot-ping" aria-hidden="true"></span>
+  </button>
+</div>
+
+<style is:global>
+  .mbot { position: fixed; left: 18px; bottom: 18px; z-index: 45; display: flex; align-items: flex-end; gap: 10px; flex-direction: row-reverse; justify-content: flex-end; }
+  .mbot[hidden] { display: none; }
+  @media (max-width: 767px) { .mbot { left: 10px; bottom: 92px; } }
+  .mbot-btn { position: relative; width: 74px; height: 80px; border: 0; background: none; padding: 0; cursor: pointer; filter: drop-shadow(0 10px 25px rgba(38,132,255,.35)); }
+  @media (max-width: 767px) { .mbot-btn { width: 58px; height: 63px; } }
+  .mbot-svg { width: 100%; height: 100%; overflow: visible; }
+  .mbot-btn:focus-visible { outline: 2px solid #4f9dff; outline-offset: 4px; border-radius: 20px; }
+  .mbot-ping { position: absolute; right: 6px; top: 6px; width: 12px; height: 12px; border-radius: 99px; background: #25d366; box-shadow: 0 0 0 0 rgba(37,211,102,.6); animation: pulse-ring 2.4s infinite; }
+  .mbot.is-open .mbot-ping, .mbot.seen .mbot-ping { display: none; }
+
+  .mbot-bubble { position: relative; max-width: 270px; margin-bottom: 34px; padding: 12px 30px 12px 14px; border-radius: 18px 18px 18px 4px; background: rgba(12,17,28,.94); border: 1px solid rgba(79,157,255,.35); color: #e2e8f0; font-size: 14px; line-height: 1.45; box-shadow: 0 20px 50px -15px rgba(0,0,0,.7); backdrop-filter: blur(12px); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom left; transition: opacity .35s, transform .35s; pointer-events: none; }
+  .mbot-bubble.show { opacity: 1; transform: none; pointer-events: auto; }
+  .mbot-x { position: absolute; right: 6px; top: 4px; width: 22px; height: 22px; border: 0; background: none; color: #94a3b8; font-size: 18px; line-height: 1; cursor: pointer; }
+  .mbot-x:hover { color: #fff; }
+  @media (max-width: 767px) { .mbot-bubble { max-width: 230px; font-size: 13px; margin-bottom: 40px; padding: 10px 28px 10px 12px; } }
+
+  .mbot-menu { position: absolute; left: 0; bottom: 92px; width: 260px; padding: 10px; border-radius: 20px; background: rgba(12,17,28,.97); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(79,157,255,.15); backdrop-filter: blur(16px); animation: mbot-pop .25s ease-out; }
+  @media (max-width: 767px) { .mbot-menu { bottom: 74px; } }
+  .mbot-menu[hidden] { display: none; }
+  .mbot-menu-title { padding: 6px 10px 8px; font-family: var(--font-display); font-weight: 600; color: #fff; }
+  .mbot-menu a { display: flex; align-items: center; gap: 10px; padding: 11px 10px; border-radius: 12px; color: #dbe3ef; font-size: 14px; font-weight: 500; transition: background .2s, color .2s; }
+  .mbot-menu a:hover, .mbot-menu a:focus-visible { background: rgba(38,132,255,.14); color: #fff; outline: none; }
+  .mbot-menu a span { width: 26px; text-align: center; }
+  .mbot-hide { width: 100%; margin-top: 4px; padding: 8px; border: 0; border-top: 1px solid rgba(255,255,255,.08); background: none; color: #7c8799; font-size: 12px; cursor: pointer; }
+  .mbot-hide:hover { color: #cbd5e1; }
+  @keyframes mbot-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mbot-float { animation: mbot-float 3.2s ease-in-out infinite; }
+    .mbot-shadow { animation: mbot-shadow 3.2s ease-in-out infinite; transform-origin: 60px 124px; }
+    .mbot-bulb { animation: mbot-bulb 2s ease-in-out infinite; }
+    .mbot-eye { animation: mbot-blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+    .mbot.waving .mbot-wave { animation: mbot-wave .5s ease-in-out 3; transform-box: fill-box; transform-origin: bottom center; }
+  }
+  @keyframes mbot-float { 50% { transform: translateY(-6px); } }
+  @keyframes mbot-shadow { 50% { transform: scaleX(.8); opacity: .2; } }
+  @keyframes mbot-bulb { 50% { opacity: .45; } }
+  @keyframes mbot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes mbot-wave { 50% { transform: rotate(-35deg); } }
+</style>
+
+<script>
+  const root = document.getElementById('metro-bot');
+  const store = {
+    get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* storage blocked */ } },
+  };
+  if (root && store.get('mbot-hidden') !== '1') {
+    const bubble = root.querySelector<HTMLElement>('.mbot-bubble')!;
+    const text = root.querySelector<HTMLElement>('[data-bot-text]')!;
+    const menu = root.querySelector<HTMLElement>('.mbot-menu')!;
+    const btn = root.querySelector<HTMLButtonElement>('[data-bot-toggle]')!;
+    const eyes = root.querySelector<SVGGElement>('.mbot-eyes');
+    const mobile = matchMedia('(max-width: 767px)').matches;
+    let hideTimer = 0;
+    const shown = new Set<string>();
+
+    const say = (msg: string, ms = 7000) => {
+      if (!msg || root.classList.contains('is-open')) return;
+      text.textContent = msg;
+      bubble.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => bubble.classList.remove('show'), ms);
+    };
+    const setOpen = (open: boolean) => {
+      root.classList.toggle('is-open', open);
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) { bubble.classList.remove('show'); root.classList.add('seen'); menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true }); }
+    };
+
+    // Appear after the page has settled, wave hello, give the page tip.
+    setTimeout(() => {
+      root.hidden = false;
+      root.classList.add('waving');
+      setTimeout(() => root.classList.remove('waving'), 1600);
+      say(root.dataset.pageTip || '', mobile ? 6000 : 9000);
+    }, 1200);
+
+    // One tip per marked section, shown the first time it scrolls into view (desktop only).
+    if (!mobile) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        const tip = (e.target as HTMLElement).dataset.bot;
+        if (e.isIntersecting && tip && !shown.has(tip)) { shown.add(tip); say(tip); }
+      }), { threshold: 0.45 });
+      document.querySelectorAll<HTMLElement>('[data-bot]').forEach((el) => io.observe(el));
+
+      // Eyes follow the pointer a little.
+      if (eyes && matchMedia('(pointer:fine)').matches) {
+        addEventListener('pointermove', (ev) => {
+          const r = btn.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / 400));
+          const dy = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 3)) / 400));
+          eyes.style.transform = `translate(${dx * 4}px, ${dy * 3}px)`;
+        }, { passive: true });
+      }
+    }
+
+    btn.addEventListener('click', () => setOpen(menu.hidden));
+    root.querySelector('[data-bot-close-tip]')?.addEventListener('click', () => bubble.classList.remove('show'));
+    root.querySelector('[data-bot-hide]')?.addEventListener('click', () => { store.set('mbot-hidden', '1'); root.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !root.contains(e.target as Node)) setOpen(false); });
+  }
+</script>

@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import { SITE, SERVICES, tel, CTA } from '../data/site';
+interface Props { active?: string }
+const { active = '' } = Astro.props;
+const nav = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'services', label: 'Services', href: '/services/' },
+  { key: 'clients', label: 'Clients', href: '/clients/' },
+  { key: 'careers', label: 'Careers', href: '/careers/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
+];
+---
+<header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-500" data-header>
+  <div class="wrap">
+    <div class="mt-4 flex h-[72px] items-center justify-between rounded-full border border-transparent px-3 pl-5 transition-all duration-500" data-header-bar>
+      <a href="/" class="flex items-center gap-3" aria-label="Metro Facility Management — home">
+        <img src="/img/logo.svg" alt="Metro Facility Management" width="128" height="50" class="h-12 w-auto sm:h-[52px]" />
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+        {nav.map((n) => n.key === 'services' ? (
+          <div class="group relative">
+            <a href={n.href} class="nav-link inline-flex items-center gap-1" aria-current={active === n.key ? 'page' : undefined}>
+              {n.label}<Icon name="chevron" class="h-4 w-4 transition group-hover:rotate-180" />
+            </a>
+            <div class="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 translate-y-3 pt-4 opacity-0 transition duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div class="glass grid grid-cols-2 gap-1 bg-ink-900/90 p-2 shadow-2xl shadow-black/50">
+                {SERVICES.map((s) => (
+                  <a href={`/services/${s.slug}/`} class="group/item flex gap-3 rounded-2xl p-4 transition hover:bg-white/[0.06]">
+                    <span class="icon-ring h-11 w-11 shrink-0"><Icon name={s.icon} class="h-5 w-5" /></span>
+                    <span>
+                      <span class="block font-display font-semibold text-white">{s.title}</span>
+                      <span class="mt-1 block text-[13px] leading-snug text-mist">{s.short}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a href={n.href} class="nav-link" aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href={tel(SITE.phones[0])} aria-label={`Call ${SITE.phones[0]}`} class="hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-white transition hover:text-brand-300 xl:inline-flex">
+          <Icon name="phone" class="h-4 w-4 text-brand-400" />{SITE.phones[0]}
+        </a>
+        <a href="/contact/#quote" class="btn-brand hidden !px-6 !py-3 md:inline-flex">{CTA}<Icon name="arrow" class="h-4 w-4" /></a>
+        <button id="menuBtn" class="grid h-12 w-12 place-items-center rounded-full border border-white/10 text-white lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <Icon name="menu" class="h-6 w-6" />
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="fixed inset-0 z-[60] hidden bg-ink-950/98 backdrop-blur-xl lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap flex h-full flex-col py-6">
+    <div class="flex items-center justify-between">
+      <img src="/img/logo.svg" alt="Metro Facility Management" class="h-11 w-auto" />
+      <button id="menuClose" class="grid h-12 w-12 place-items-center rounded-full border border-white/10 text-white" aria-label="Close menu"><Icon name="x" class="h-6 w-6" /></button>
+    </div>
+    <nav class="mt-10 flex flex-col" aria-label="Mobile">
+      {nav.map((n, i) => (
+        <a href={n.href} class="flex items-baseline gap-4 border-b border-white/5 py-4 font-display text-3xl font-semibold text-white" data-menu-item>
+          <span class="text-sm text-brand-400">0{i + 1}</span>{n.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-auto grid gap-3">
+      <a href="/contact/#quote" class="btn-brand">{CTA}</a>
+      <a href={tel(SITE.phones[0])} class="btn-ghost"><Icon name="phone" class="h-4 w-4" />{SITE.phones[0]}</a>
+    </div>
+  </div>
+</div>

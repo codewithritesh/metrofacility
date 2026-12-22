@@ -1,0 +1,28 @@
+---
+import { img, srcset } from '../data/site';
+interface Props { title: string; text?: string; image: string; crumbs?: { label: string; href?: string }[]; kicker?: string; split?: boolean }
+const { title, text = '', image, crumbs = [], kicker = '', split = false } = Astro.props;
+---
+<section class="grain relative flex min-h-[62vh] items-end overflow-hidden pb-20 pt-40" data-hero>
+  <div class:list={["absolute inset-y-0 right-0 overflow-hidden", split ? "left-0 lg:left-[34%]" : "left-0"]}>
+    <img src={img(image, 1600)} srcset={srcset(image)} sizes="100vw" alt="" class:list={["img-cover", split && "brightness-125 contrast-110"]} fetchpriority="high" data-hero-bg />
+  </div>
+  {split ? (<>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-ink-950/10"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950 from-30% via-ink-950/70 via-45% to-transparent to-70% max-lg:from-ink-950/90 max-lg:via-ink-950/60 max-lg:to-ink-950/20"></div>
+  </>) : (<>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950/90 to-transparent"></div>
+  </>)}
+  <div class="wrap relative" data-hero-content>
+    <nav aria-label="Breadcrumb" class="text-sm text-mist" data-hero-fade>
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-brand-300">Home</a></li>
+        {crumbs.map((c) => (<><li aria-hidden="true" class="text-white/30">/</li><li>{c.href ? <a href={c.href} class="hover:text-brand-300">{c.label}</a> : <span class="text-white" aria-current="page">{c.label}</span>}</li></>))}
+      </ol>
+    </nav>
+    {kicker && <span class="kicker mt-8" data-hero-fade>{kicker}</span>}
+    <h1 class="mt-5 max-w-4xl overflow-hidden pb-2 text-5xl font-bold leading-[1.02] sm:text-6xl lg:text-7xl" data-hero-line><span class="block">{title}</span></h1>
+    {text && <p class="lead mt-6 max-w-2xl" data-hero-fade>{text}</p>}
+  </div>
+</section>

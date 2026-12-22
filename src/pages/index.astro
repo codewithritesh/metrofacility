@@ -1,0 +1,304 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE, SERVICES, STATS, STATS_ASOF, CLIENTS, WHY, PROCESS, INDUSTRIES, FAQS, TESTIMONIALS, img, srcset, P, tel, wa, CTA } from '../data/site';
+const faqSchema = { '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const badges = [
+  { src: '/img/brand/msme.webp', alt: 'MSME registered (Ministry of MSME, Government of India)', label: 'MSME Registered' },
+  { src: '/img/brand/msme2.webp', alt: 'NSIC registered, ISO 9001 certified', label: 'NSIC · ISO 9001' },
+  { src: '/img/brand/msme4.webp', alt: 'Registered on GeM, Government e-Marketplace', label: 'GeM Seller' },
+];
+---
+<Base active="home" hideCta schema={[faqSchema]}>
+
+  <!-- ═════════ HERO ═════════ -->
+  <section class="grain relative flex min-h-[100svh] items-center overflow-hidden" data-hero>
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute inset-0" data-hero-bg>
+        <img src={img(P.heroGuardCity, 1800)} srcset={srcset(P.heroGuardCity)} sizes="100vw" alt="Metro security officer patrolling a rooftop above the city" class="img-cover object-[60%_center]" fetchpriority="high" />
+        <!-- Night city timelapse (Pexels, free licence). Loaded by JS: small file on phones, HD on larger screens; the photo stays on data-saver and reduced-motion. -->
+        <video class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-[1500ms]" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+          data-hero-video
+          data-src-sm="https://videos.pexels.com/video-files/33637800/14294709_640_360_24fps.mp4"
+          data-src-md="https://videos.pexels.com/video-files/33637800/14294711_1280_720_24fps.mp4"
+          data-src-lg="https://videos.pexels.com/video-files/33637800/14294712_1920_1080_24fps.mp4"></video>
+        <div class="absolute inset-0 bg-brand-600/10 mix-blend-color"></div>
+      </div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/50"></div>
+    <div class="absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full bg-brand-500/10 blur-[120px]"></div>
+
+    <div class="wrap relative pb-28 pt-36" data-hero-content>
+      <div class="max-w-4xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-gold-300" data-hero-fade>
+          <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>Pest Control · Security · Housekeeping · Nagpur
+        </span>
+        <h1 class="mt-8 text-[42px] font-extrabold leading-[1.0] sm:text-8xl lg:text-[104px]">
+          <span class="block overflow-hidden pb-2" data-hero-line><span class="block"><span class="text-brand">Pest-free.</span></span></span>
+          <span class="block overflow-hidden pb-2" data-hero-line><span class="block">Secure.</span></span>
+          <span class="block overflow-hidden pb-2" data-hero-line><span class="block text-white/70">Spotless.</span></span>
+        </h1>
+        <p class="lead mt-8 max-w-xl text-lg sm:text-xl" data-hero-fade>Nagpur’s pest control specialists, with verified security guards, professional housekeeping and compliant manpower. One accountable partner for homes, businesses and institutions.</p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-hero-fade>
+          <a href="#quote" class="btn-brand text-base">{CTA}<Icon name="arrow" class="h-5 w-5" /></a>
+          <a href="#pest-control" class="btn-ghost text-base"><Icon name="bug" class="h-5 w-5 text-brand-300" />Pest control</a>
+        </div>
+        <ul class="mt-12 flex flex-wrap items-center gap-3" data-hero-fade aria-label="Registrations and certifications">
+          <li class="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-slate-200 backdrop-blur"><span class="icon-ring h-8 w-8"><Icon name="badge" class="h-4 w-4" /></span>ISO 9001:2015</li>
+          {badges.map((b) => (
+            <li class="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-slate-200 backdrop-blur"><span class="grid h-8 place-items-center rounded-full bg-white px-2"><img src={b.src} alt={b.alt} class="h-6 w-auto" /></span>{b.label}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- floating trust card -->
+    <div class="glass absolute right-10 top-[30%] hidden w-80 animate-float p-5 xl:block" data-hero-fade>
+      <div class="flex items-center gap-3">
+        <span class="icon-ring h-11 w-11"><Icon name="shield" class="h-5 w-5" /></span>
+        <div><p class="font-display font-semibold text-white">Trusted by AIIMS, BHEL & SBI</p><p class="text-xs text-mist">Govt. bodies, PSUs & brands</p></div>
+      </div>
+      <div class="mt-4 flex -space-x-2">
+        {CLIENTS.slice(0, 5).map((c) => <span class="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-2 border-ink-900 bg-white p-1.5"><img src={c.logo} alt={c.name} class="max-h-full object-contain" /></span>)}
+        <span class="grid h-10 w-10 place-items-center rounded-full border-2 border-ink-900 bg-gold-400 text-xs font-bold text-ink-950">+14</span>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-mist sm:flex">
+      <span class="relative h-10 w-6 rounded-full border border-white/25"><span class="absolute left-1/2 top-2 h-2 w-1 -translate-x-1/2 rounded-full bg-brand-400 animate-scroll-dot"></span></span>Scroll
+    </div>
+  </section>
+
+  <!-- ═════════ CLIENT MARQUEE ═════════ -->
+  <section data-bot="AIIMS, BHEL, SBI and 19+ organisations already trust Metro." class="border-y border-white/5 bg-ink-900/60 py-14">
+    <p class="wrap text-center text-sm font-medium uppercase tracking-[0.25em] text-mist">Trusted by government bodies, PSUs & leading brands</p>
+    <div class="marquee mt-10" aria-label="Client logos">
+      <div class="marquee-track">
+        {[...CLIENTS, ...CLIENTS].map((c, i) => (
+          <div class="grid h-20 w-40 shrink-0 place-items-center rounded-2xl bg-white/95 px-5 transition hover:bg-white" aria-hidden={i >= CLIENTS.length ? 'true' : undefined}>
+            <img src={c.logo} alt={i < CLIENTS.length ? c.name : ''} class="max-h-12 w-auto object-contain" loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ SERVICES ═════════ -->
+  <section data-bot="These are our 4 core services. Tap any card to see what is included." class="section">
+    <div class="wrap">
+      <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl" data-reveal>
+          <span class="kicker">What we do</span>
+          <h2 class="h-section mt-6">Four services.<br /><span class="text-brand">One accountable partner.</span></h2>
+        </div>
+        <p class="lead max-w-md" data-reveal>Choose a single service or combine them into one integrated contract — one supervisor, one invoice, zero headaches.</p>
+      </div>
+
+      <div class="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {SERVICES.map((s, i) => (
+          <a href={`/services/${s.slug}/`} class="group relative h-[420px] overflow-hidden rounded-3xl border border-white/10 sm:h-[520px]" data-reveal>
+            <img src={img(s.hero, 900)} srcset={srcset(s.hero, [400, 700, 900, 1200])} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" alt={s.title} class="img-cover transition duration-[1.2s] ease-out group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/60 to-ink-950/10 transition duration-500 group-hover:via-ink-950/80"></div>
+            <div class="absolute inset-0 flex flex-col p-7">
+              <div class="flex items-center justify-between">
+                <span class="icon-ring h-12 w-12 backdrop-blur"><Icon name={s.icon} class="h-6 w-6" /></span>
+                <span class="font-display text-sm text-white/50">0{i + 1}</span>
+              </div>
+              <div class="mt-auto">
+                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-400">{s.kicker}</p>
+                <h3 class="mt-3 text-2xl font-bold">{s.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">{s.short}</p>
+                <ul class="grid max-h-0 gap-2 overflow-hidden text-sm text-white/80 opacity-0 transition-all duration-500 group-hover:mt-5 group-hover:max-h-40 group-hover:opacity-100">
+                  {s.items.map((it) => <li class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-brand-400" />{it.name}</li>)}
+                </ul>
+                <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">View service <span class="grid h-8 w-8 place-items-center rounded-full bg-white/10 transition group-hover:bg-brand-400 group-hover:text-ink-950"><Icon name="arrow-up-right" class="h-4 w-4" /></span></span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ STATS BAND ═════════ -->
+  <!-- ═════════ PEST CONTROL SPECIALTY ═════════ -->
+  <section class="section relative overflow-hidden" id="pest-control" data-bot="Pest control is our specialty. Book a free inspection and our technician will visit your site.">
+    <div class="absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-brand-500/10 blur-[140px]"></div>
+    <div class="wrap relative grid items-center gap-14 lg:grid-cols-2">
+      <div class="relative gap-4 sm:grid sm:h-[600px] sm:grid-cols-5 sm:grid-rows-6" data-reveal="left">
+        <div class="col-span-5 row-span-4 overflow-hidden rounded-[2rem] sm:col-span-3 sm:row-span-6 max-sm:aspect-[4/3]">
+          <img src={img(P.pestHome, 900)} srcset={srcset(P.pestHome, [500, 800, 1100])} sizes="(min-width:1024px) 30vw, 100vw" alt="Pest control technician in protective suit treating a living room" class="img-cover" loading="lazy" />
+        </div>
+        <div class="col-span-2 row-span-3 overflow-hidden rounded-[1.5rem] max-sm:hidden"><img src={img(P.pestFog, 600)} alt="Technician fogging for mosquito control" class="img-cover" loading="lazy" /></div>
+        <div class="col-span-2 row-span-3 overflow-hidden rounded-[1.5rem] max-sm:hidden"><img src={img(P.pestTermite, 600)} alt="Termite damage in wood" class="img-cover" loading="lazy" /></div>
+        <div class="glass absolute -bottom-6 left-6 flex items-center gap-3 px-5 py-4 max-sm:hidden">
+          <span class="grid h-12 place-items-center rounded-xl bg-white px-2"><img src="/img/brand/msme3.webp" alt="NIPHM, National Institute of Plant Health Management" class="h-9 w-auto" loading="lazy" /></span>
+          <span class="text-sm"><span class="block font-semibold text-white">NIPHM certificate</span><span class="text-mist">Govt. of India institute</span></span>
+        </div>
+      </div>
+
+      <div data-reveal="right">
+        <span class="kicker">Our specialty</span>
+        <h2 class="h-section mt-5">Pest control that <span class="text-brand">really works.</span></h2>
+        <p class="lead mt-6">Pest control is the heart of Metro. From kitchens and hostels to hospitals, godowns and factories, our technicians find the source, treat it with the right method and come back to check.</p>
+
+        <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Pests we treat">
+          {['Cockroaches', 'Termites', 'Rats & mice', 'Mosquitoes', 'Bed bugs', 'Ants & lizards'].map((p) => (
+            <li class="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-medium text-slate-200"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500/15 text-brand-300"><Icon name="bug" class="h-4 w-4" /></span>{p}</li>
+          ))}
+        </ul>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          {[['Free inspection', 'Technician visits and finds the source'], ['AMC plans', 'Quarterly and yearly contracts'], ['Follow-up visit', 'We return to make sure it worked']].map(([t, d]) => (
+            <div class="card p-5"><p class="font-display font-semibold text-white">{t}</p><p class="mt-1 text-sm text-mist">{d}</p></div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href="/services/pest-control/#quote" class="btn-brand">Book a free inspection<Icon name="arrow" class="h-4 w-4" /></a>
+          <a href={wa('Hello Metro, I want to book a pest control inspection.')} target="_blank" rel="noopener" class="btn-ghost"><Icon name="whatsapp" class="h-5 w-5 text-[#25D366]" />WhatsApp for pest control</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden border-y border-white/5">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(38,132,255,.14),transparent_60%)]"></div>
+    <div class="wrap relative grid grid-cols-2 gap-y-12 py-20 lg:grid-cols-4">
+      {STATS.map((s, i) => (
+        <div class={`text-center ${i > 0 ? 'lg:border-l lg:border-white/10' : ''}`} data-reveal>
+          <p class="font-display text-5xl font-extrabold text-white sm:text-6xl"><span data-count={s.value}>{s.value.toLocaleString('en-IN')}</span><span class="text-gold">{s.suffix}</span></p>
+          <p class="mt-3 text-mist">{s.label}</p>
+        </div>
+      ))}
+    </div>
+    <p class="relative pb-8 text-center text-xs uppercase tracking-[0.2em] text-slate-500">{STATS_ASOF}</p>
+  </section>
+
+  <!-- ═════════ WHY METRO ═════════ -->
+  <section data-bot="Why Metro? Verified staff, PF and ESIC handled, and one point of contact." class="section">
+    <div class="wrap grid items-center gap-16 lg:grid-cols-2">
+      <div class="relative" data-reveal="left">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+          <img src={img(P.guardFloor, 1100)} srcset={srcset(P.guardFloor, [500, 800, 1100, 1500])} sizes="(min-width:1024px) 50vw, 100vw" alt="Uniformed Metro security guard on duty" class="img-cover scale-110" loading="lazy" data-parallax />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/70 to-transparent"></div>
+        </div>
+        <div class="glass absolute -bottom-8 -right-4 max-w-[260px] p-6 sm:-right-8">
+          <p class="font-display text-4xl font-extrabold text-gold sm:text-5xl">48–72 hrs</p>
+          <p class="mt-2 text-sm text-slate-300">From signed agreement to trained staff on your site.</p>
+        </div>
+        <div class="glass absolute -left-4 top-10 hidden items-center gap-3 p-4 sm:flex sm:-left-8">
+          <img src="/img/brand/msme.webp" alt="MSME" class="h-12 w-auto rounded bg-white p-1" loading="lazy" />
+          <div><p class="text-sm font-semibold text-white">ISO 9001:2015</p><p class="text-xs text-mist">Certified quality</p></div>
+        </div>
+      </div>
+      <div>
+        <div data-reveal>
+          <span class="kicker">Why Metro</span>
+          <h2 class="h-section mt-6">Built on compliance.<br /><span class="text-brand">Run with care.</span></h2>
+          <p class="lead mt-6">Trained people, field supervision and strict statutory compliance — so outsourcing never becomes a headache for your team.</p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2">
+          {WHY.map((w) => (
+            <div class="card group p-6 transition duration-500 hover:border-brand-400/30 hover:bg-white/[0.06]" data-reveal>
+              <span class="icon-ring h-12 w-12 transition group-hover:bg-brand-400 group-hover:text-ink-950"><Icon name={w.icon} class="h-6 w-6" /></span>
+              <h3 class="mt-5 text-lg font-semibold">{w.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-mist">{w.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ INDUSTRIES ═════════ -->
+  <section class="section bg-ink-900/50">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <span class="kicker justify-center">Industries we serve</span>
+        <h2 class="h-section mt-6">Wherever people work, <span class="text-brand">we keep it running.</span></h2>
+      </div>
+      <div class="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-3">
+        {INDUSTRIES.map((ind, i) => (
+          <div class={`group relative overflow-hidden rounded-3xl ${i === 0 || i === 5 ? 'lg:row-span-1' : ''} h-56 sm:h-72`} data-reveal="zoom">
+            <img src={img(ind.img, 900)} alt={ind.name} class="img-cover transition duration-[1.2s] group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 sm:p-7">
+              <h3 class="text-lg font-semibold sm:text-2xl">{ind.name}</h3>
+              <span class="hidden h-10 w-10 place-items-center rounded-full border border-white/20 text-white transition group-hover:border-brand-400 group-hover:bg-brand-400 group-hover:text-ink-950 sm:grid"><Icon name="arrow-up-right" class="h-4 w-4" /></span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ PROCESS ═════════ -->
+  <section data-bot="Here is how we start: survey, proposal, deployment in 48–72 hours." class="section">
+    <div class="wrap">
+      <div class="max-w-2xl" data-reveal>
+        <span class="kicker">How it works</span>
+        <h2 class="h-section mt-6">From enquiry to deployment <span class="text-brand">in days, not weeks.</span></h2>
+      </div>
+      <div class="relative mt-20">
+        <div class="absolute bottom-0 left-7 top-0 w-px bg-white/10 lg:hidden"></div>
+        <div class="absolute left-0 right-0 top-7 hidden h-px bg-white/10 lg:block"></div>
+        <div class="absolute left-0 right-0 top-7 hidden h-px origin-left bg-gradient-to-r from-brand-300 to-brand-600 lg:block" data-draw></div>
+        <ol class="grid gap-10 lg:grid-cols-4">
+          {PROCESS.map((p, i) => (
+            <li class="relative pl-20 lg:pl-0" data-reveal>
+              <span class="absolute left-0 top-0 z-10 grid h-14 w-14 lg:relative place-items-center rounded-full border border-brand-400/40 bg-ink-950 font-display text-lg font-bold text-brand-300">0{i + 1}</span>
+              <h3 class="pt-3 text-xl font-semibold lg:mt-6 lg:pt-0">{p.title}</h3>
+              <p class="mt-2 text-mist">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {TESTIMONIALS.length > 0 && (
+  <section class="section bg-ink-900/50">
+    <div class="wrap">
+      <div class="max-w-2xl" data-reveal><span class="kicker">Client voices</span><h2 class="h-section mt-6">What our clients say</h2></div>
+      <div class="mt-14 grid gap-5 md:grid-cols-3">
+        {TESTIMONIALS.map((t) => (
+          <figure class="card p-8" data-reveal>
+            <Icon name="quote" class="h-8 w-8 text-brand-400" />
+            <blockquote class="mt-5 leading-relaxed text-slate-200">{t.quote}</blockquote>
+            <figcaption class="mt-6"><p class="font-semibold text-white">{t.name}</p><p class="text-sm text-mist">{t.role}</p></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
+
+  <!-- ═════════ FAQ + QUOTE ═════════ -->
+  <section data-bot="Fill this short form. Our team replies within 24 hours." id="quote" class="section relative scroll-mt-24 overflow-hidden">
+    <div class="absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-brand-500/[0.07] blur-[140px]"></div>
+    <div class="wrap relative grid items-start gap-16 lg:grid-cols-2">
+      <div>
+        <div data-reveal>
+          <span class="kicker">Get started</span>
+          <h2 class="h-section mt-6">Tell us about <span class="text-brand">your site.</span></h2>
+          <p class="lead mt-6">Get a site-specific proposal within 24 hours. Prefer to talk? Call <a href={tel(SITE.phones[0])} class="font-semibold text-white hover:text-brand-300">{SITE.phones[0]}</a>.</p>
+        </div>
+        <div class="mt-12 divide-y divide-white/10 border-y border-white/10">
+          {FAQS.map((f) => (
+            <details class="group py-6" data-reveal>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-medium text-white">
+                {f.q}
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 text-brand-300 transition group-open:rotate-45 group-open:bg-brand-400 group-open:text-ink-950"><Icon name="plus" class="h-4 w-4" /></span>
+              </summary>
+              <p class="mt-4 leading-relaxed text-mist">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div class="lg:sticky lg:top-28" data-reveal="right"><EnquiryForm /></div>
+    </div>
+  </section>
+</Base>

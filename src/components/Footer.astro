@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import { SITE, SERVICES, tel, wa, img, P, CTA } from '../data/site';
+export interface Cta { title?: string; text?: string; button?: string; href?: string; wa?: string; waLabel?: string }
+interface Props { hideCta?: boolean; cta?: Cta }
+const { hideCta = false, cta = {} } = Astro.props;
+const c = {
+  title: 'Need trusted manpower <span class="text-brand">this week?</span>',
+  text: 'Share your requirement. Our team will survey your site and send a clear, no-obligation proposal within 24 hours.',
+  button: CTA, href: '/contact/#quote', wa: 'Hello Metro, I would like a free quote.', waLabel: 'Chat on WhatsApp', ...cta,
+};
+const phoneLabel = (p: string) => (p.startsWith('0') ? 'Office landline' : p === SITE.phones[0] ? 'Sales & enquiries' : 'Mobile');
+const social = Object.entries(SITE.social).filter(([, v]) => v);
+---
+{!hideCta && (
+<section class="relative overflow-hidden">
+  <img src={img(P.officeGlass, 2000)} alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+  <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/90 to-ink-950/60"></div>
+  <div class="wrap relative py-24 lg:py-28">
+    <div class="max-w-3xl" data-reveal>
+      <span class="kicker">Let's work together</span>
+      <h2 class="mt-6 text-4xl font-bold leading-tight sm:text-6xl" set:html={c.title} />
+      <p class="lead mt-6 max-w-xl">{c.text}</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href={c.href} class="btn-brand">{c.button}<Icon name="arrow" class="h-4 w-4" /></a>
+        <a href={wa(c.wa)} target="_blank" rel="noopener" class="btn-ghost"><Icon name="whatsapp" class="h-5 w-5 text-[#25D366]" />{c.waLabel}</a>
+      </div>
+    </div>
+  </div>
+</section>
+)}
+
+<div class="divider-glow"></div>
+<footer class="relative border-t border-white/5 bg-ink-950">
+  <div class="wrap grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <img src="/img/logo.svg" alt="Metro Facility Management" class="h-14 w-auto" loading="lazy" />
+      <p class="mt-6 max-w-sm leading-relaxed text-mist">Integrated security, housekeeping, pest control and manpower solutions for corporates, industries, hospitals, institutions and government — ISO 9001:2015 certified and MSME registered.</p>
+      {social.length > 0 && (
+        <div class="mt-6 flex gap-3">
+          {social.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k} class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-slate-300 transition hover:border-brand-400 hover:text-brand-300"><Icon name={k} class="h-5 w-5" /></a>)}
+        </div>
+      )}
+    </div>
+    <div class="lg:col-span-2">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Company</h3>
+      <ul class="mt-6 space-y-3 text-mist">
+        <li><a class="transition hover:text-brand-300" href="/about/">About us</a></li>
+        <li><a class="transition hover:text-brand-300" href="/clients/">Our clients</a></li>
+        <li><a class="transition hover:text-brand-300" href="/careers/">Careers</a></li>
+        <li><a class="transition hover:text-brand-300" href="/contact/">Contact</a></li>
+        <li><a class="transition hover:text-brand-300" href="/privacy-policy/">Privacy policy</a></li>
+        <li><a class="transition hover:text-brand-300" href="/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+    <div class="lg:col-span-3">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Services</h3>
+      <ul class="mt-6 space-y-3 text-mist">
+        {SERVICES.map((s) => <li><a class="transition hover:text-brand-300" href={`/services/${s.slug}/`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div class="lg:col-span-3">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Head office</h3>
+      <ul class="mt-6 space-y-4 text-sm text-mist">
+        <li class="flex gap-3"><Icon name="pin" class="mt-0.5 h-5 w-5 shrink-0 text-brand-400" />{SITE.address}</li>
+        <li class="flex gap-3"><Icon name="phone" class="mt-0.5 h-5 w-5 shrink-0 text-brand-400" /><span class="flex flex-col gap-2">{SITE.phones.map((p) => <a class="hover:text-brand-300" href={tel(p)}><span class="block text-[11px] uppercase tracking-wider text-slate-500">{phoneLabel(p)}</span>{p}</a>)}</span></li>
+        <li class="flex gap-3"><Icon name="mail" class="mt-0.5 h-5 w-5 shrink-0 text-brand-400" /><a class="break-all hover:text-brand-300" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/5">
+    <div class="wrap flex flex-col items-center justify-between gap-2 py-6 text-sm text-slate-500 sm:flex-row">
+      <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+      <p>ISO 9001:2015 Certified · MSME Registered</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href={wa('Hello Metro, I have an enquiry.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"
+  class="fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl animate-pulse-ring transition hover:scale-110 md:grid">
+  <Icon name="whatsapp" class="h-7 w-7" />
+</a>
+<!-- Mobile action bar -->
+<nav aria-label="Quick contact" class="fixed inset-x-3 bottom-3 z-40 grid grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-ink-900/90 text-[12px] font-semibold backdrop-blur-xl md:hidden" style="padding-bottom: env(safe-area-inset-bottom)">
+  <a href={tel(SITE.phones[0])} aria-label={`Call ${SITE.phones[0]}`} class="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2.5 text-white"><Icon name="phone" class="h-5 w-5 text-brand-400" />Call</a>
+  <a href={wa('Hello Metro, I have an enquiry.')} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="flex min-h-[56px] flex-col items-center justify-center gap-1 py-2.5 text-white"><Icon name="whatsapp" class="h-5 w-5 text-[#25D366]" />WhatsApp</a>
+  <a href="/contact/#quote" class="flex min-h-[56px] flex-col items-center justify-center gap-1 bg-gradient-to-r from-brand-400 to-brand-600 py-2.5 text-[11px] text-white"><Icon name="mail" class="h-5 w-5" />{CTA}</a>
+</nav>
+<div class="h-24 md:hidden"></div>
