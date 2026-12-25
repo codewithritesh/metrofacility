@@ -67,6 +67,12 @@ export const P = {
   teamHands: 'photo-1521737604893-d14cc237f11d',
   teamLaptops: 'photo-1522071820081-009f0129c71c',
   warehouse: 'photo-1586528116311-ad8dd3c8310d',
+  // Project management (Unsplash)
+  poolDeck: 'photo-1572331165267-854da2b10ccc',
+  poolGarden: 'photo-1576013551627-0cc20b96c2a7',
+  banquetHall: 'photo-1519167758481-83f550bb49b3',
+  gym: 'photo-1534438327276-14e5300c3a48',
+  lawn: 'photo-1558904541-efa843a96f01',
 };
 
 export const STATS = [
@@ -83,21 +89,6 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    slug: 'pest-control', title: 'Pest Control', kicker: 'Our specialty', icon: 'bug',
-    short: 'Nagpur’s pest control specialists for homes, offices, hospitals, hotels and factories.',
-    intro: 'Pest control is our core work. Pests damage property, spread disease and hurt your reputation. Our trained technicians inspect your premises, find the source, treat it with the right method and come back to check, using integrated pest management. Products are applied as per label instructions, and safety precautions are explained before every treatment.',
-    hero: P.pestHome,
-    items: [
-      { name: 'Cockroach & Ant Control', text: 'Odourless gel baiting and targeted spray for kitchens, hotels, hospitals and homes.', img: P.cockroach },
-      { name: 'Termite Control', text: 'Pre-construction soil treatment and post-construction drill-fill-seal anti-termite treatment.', img: P.pestTermite },
-      { name: 'Rodent Control', text: 'Bait stations, traps and entry-point proofing for warehouses, offices and godowns.', img: P.pestSprayer },
-      { name: 'Mosquito & Fly Control', text: 'Fogging, larvicide treatment and fly-catchers for campuses, societies and factories.', img: P.pestFog },
-      { name: 'Bed Bug & Lizard Control', text: 'Room-by-room treatment for hostels, hotels and homes, with a follow-up visit.', img: P.pestKitchen },
-      { name: 'Bee & Wasp Removal', text: 'Safe hive and nest removal with preventive treatment.', img: P.bees },
-    ],
-    benefits: ['Trained, supervised technicians', 'Low-odour, registered products', 'One-time and annual (AMC) plans', 'Free follow-up visits', 'Treatment report after every visit', 'Homes, offices, hospitals and industries'],
-  },
-  {
     slug: 'security', title: 'Security Services', kicker: 'Protect', icon: 'shield',
     short: 'Police-verified guards, supervisors and bouncers, trained to prevent trouble, not just react to it.',
     intro: 'Our security teams stop loss before it happens. Every guard is police-verified, trained in access control, fire safety and emergency response, and supervised round the clock by field officers who carry out surprise night checks.',
@@ -109,6 +100,19 @@ export const SERVICES: Service[] = [
       { name: 'Bouncers & VIP Protection', text: 'Crowd control and close protection for events, hotels and venues.', img: P.vip },
     ],
     benefits: ['Police-verified, uniformed staff', 'Surprise night checks by field officers', 'Replacement within 24 hours', 'Daily attendance & incident reports'],
+  },
+  {
+    slug: 'staffing', title: 'Manpower & Staffing', kicker: 'Empower', icon: 'users',
+    short: 'Permanent, temporary, contract and IT staffing — with payroll and compliance handled.',
+    intro: 'We source, screen and deploy the right people fast — and take full responsibility for payroll, PF, ESIC and labour-law compliance, so you can focus on your core business.',
+    hero: P.teamLaptops,
+    items: [
+      { name: 'Contract Staffing', text: 'Fully managed workforce with payroll on our books.', img: P.warehouse },
+      { name: 'Temporary Staffing', text: 'Quick deployment for seasonal peaks, projects and events.', img: P.industrialWorker },
+      { name: 'Permanent Hiring', text: 'Screened candidates for long-term roles across functions.', img: P.teamHands },
+      { name: 'IT & Office Staff', text: 'Data entry, admin, support engineers and IT administrators.', img: P.officeOpen },
+    ],
+    benefits: ['PF, ESIC & labour-law compliance', 'Payroll & attendance management', 'Replacement guarantee', 'MetroCare helpline for associates'],
   },
   {
     slug: 'housekeeping', title: 'Housekeeping Services', kicker: 'Clean', icon: 'sparkles',
@@ -124,17 +128,32 @@ export const SERVICES: Service[] = [
     benefits: ['Trained, uniformed staff', 'Mechanised scrubbers & vacuums', 'Checklists & supervisor audits', 'Eco-friendly chemicals'],
   },
   {
-    slug: 'staffing', title: 'Manpower & Staffing', kicker: 'Empower', icon: 'users',
-    short: 'Permanent, temporary, contract and IT staffing — with payroll and compliance handled.',
-    intro: 'We source, screen and deploy the right people fast — and take full responsibility for payroll, PF, ESIC and labour-law compliance, so you can focus on your core business.',
-    hero: P.teamLaptops,
+    slug: 'pest-control', title: 'Pest Control', kicker: 'Prevent', icon: 'bug',
+    short: 'Nagpur’s pest control specialists for homes, offices, hospitals, hotels and factories.',
+    intro: 'Pest control is our core work. Pests damage property, spread disease and hurt your reputation. Our trained technicians inspect your premises, find the source, treat it with the right method and come back to check, using integrated pest management. Products are applied as per label instructions, and safety precautions are explained before every treatment.',
+    hero: P.pestHome,
     items: [
-      { name: 'Contract Staffing', text: 'Fully managed workforce with payroll on our books.', img: P.warehouse },
-      { name: 'Temporary Staffing', text: 'Quick deployment for seasonal peaks, projects and events.', img: P.industrialWorker },
-      { name: 'Permanent Hiring', text: 'Screened candidates for long-term roles across functions.', img: P.teamHands },
-      { name: 'IT & Office Staff', text: 'Data entry, admin, support engineers and IT administrators.', img: P.officeOpen },
+      { name: 'Cockroach & Ant Control', text: 'Odourless gel baiting and targeted spray for kitchens, hotels, hospitals and homes.', img: P.cockroach },
+      { name: 'Termite Control', text: 'Pre-construction soil treatment and post-construction drill-fill-seal anti-termite treatment.', img: P.pestTermite },
+      { name: 'Rodent Control', text: 'Bait stations, traps and entry-point proofing for warehouses, offices and godowns.', img: P.pestSprayer },
+      { name: 'Mosquito & Fly Control', text: 'Fogging, larvicide treatment and fly-catchers for campuses, societies and factories.', img: P.pestFog },
+      { name: 'Bed Bug & Lizard Control', text: 'Room-by-room treatment for hostels, hotels and homes, with a follow-up visit.', img: P.pestKitchen },
+      { name: 'Bee & Wasp Removal', text: 'Safe hive and nest removal with preventive treatment.', img: P.bees },
     ],
-    benefits: ['PF, ESIC & labour-law compliance', 'Payroll & attendance management', 'Replacement guarantee', 'MetroCare helpline for associates'],
+    benefits: ['Trained, supervised technicians', 'Low-odour, registered products', 'One-time and annual (AMC) plans', 'Free follow-up visits', 'Treatment report after every visit', 'Homes, offices, hospitals and industries'],
+  },
+  {
+    slug: 'project-management', title: 'Project Management', kicker: 'Manage', icon: 'building',
+    short: 'Complete operation of swimming pools, banquet halls, clubhouses and other shared amenities.',
+    intro: 'Some facilities need a full team, not just one service. We take charge of swimming pools, banquet halls, clubhouses and similar amenities — staffing, daily upkeep, safety checks and supervision — and run them as one managed project with a single point of contact.',
+    hero: P.poolDeck,
+    items: [
+      { name: 'Swimming Pool Management', text: 'Trained lifeguards, pool attendants, water testing and daily cleaning.', img: P.poolGarden },
+      { name: 'Banquet Hall Management', text: 'Event-day staff, housekeeping, security and upkeep for halls and lawns.', img: P.banquetHall },
+      { name: 'Clubhouse & Gym', text: 'Front desk, attendants and cleaning for clubhouses, gyms and amenity areas.', img: P.gym },
+      { name: 'Gardens & Common Areas', text: 'Gardeners and maintenance staff for lawns, landscapes and shared spaces.', img: P.lawn },
+    ],
+    benefits: ['One team for the whole facility', 'Trained lifeguards and attendants', 'Daily checklists and safety checks', 'Single monthly invoice'],
   },
 ];
 
@@ -156,7 +175,7 @@ export const CLIENTS = [
 ].map(([name, file]) => ({ name, logo: `/img/clients/${file}.webp` }));
 
 export const WHY = [
-  { icon: 'badge', title: 'ISO 9001:2015 & MSME registered', text: 'Registered for pest control, security, housekeeping and staffing services across India.' },
+  { icon: 'badge', title: 'ISO 9001:2015 & MSME registered', text: 'Registered for security, staffing, housekeeping and pest control services across India.' },
   { icon: 'scale', title: '100% statutory compliance', text: 'PF, ESIC, minimum wages and labour laws handled by a dedicated compliance team.' },
   { icon: 'headset', title: 'MetroCare 24×7', text: 'Clients and associates get instant help on WhatsApp or phone — any day, any hour.' },
   { icon: 'radar', title: 'Field supervision', text: 'Officers audit every site with surprise checks, so quality never slips.' },

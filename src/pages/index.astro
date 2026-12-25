@@ -17,12 +17,12 @@ const badges = [
     <div class="absolute inset-0 overflow-hidden">
       <div class="absolute inset-0" data-hero-bg>
         <img src={img(P.heroGuardCity, 1800)} srcset={srcset(P.heroGuardCity)} sizes="100vw" alt="Metro security officer patrolling a rooftop above the city" class="img-cover object-[60%_center]" fetchpriority="high" />
-        <!-- Night city timelapse (Pexels, free licence). Loaded by JS: small file on phones, HD on larger screens; the photo stays on data-saver and reduced-motion. -->
+        <!-- Night city timelapse (Pexels, free licence). Loaded by JS: 720p on phones, 1080p on laptops, 1440p on large / high-DPI screens; the photo stays on data-saver and reduced-motion. -->
         <video class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-[1500ms]" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
           data-hero-video
-          data-src-sm="https://videos.pexels.com/video-files/33637800/14294709_640_360_24fps.mp4"
-          data-src-md="https://videos.pexels.com/video-files/33637800/14294711_1280_720_24fps.mp4"
-          data-src-lg="https://videos.pexels.com/video-files/33637800/14294712_1920_1080_24fps.mp4"></video>
+          data-src-sm="https://videos.pexels.com/video-files/33637800/14294711_1280_720_24fps.mp4"
+          data-src-md="https://videos.pexels.com/video-files/33637800/14294712_1920_1080_24fps.mp4"
+          data-src-lg="https://videos.pexels.com/video-files/33637800/14294713_2560_1440_24fps.mp4"></video>
         <div class="absolute inset-0 bg-brand-600/10 mix-blend-color"></div>
       </div>
     </div>
@@ -33,17 +33,17 @@ const badges = [
     <div class="wrap relative pb-28 pt-36" data-hero-content>
       <div class="max-w-4xl">
         <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-gold-300" data-hero-fade>
-          <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>Pest Control · Security · Housekeeping · Nagpur
+          <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>Security · Staffing · Housekeeping · Pest Control · Projects
         </span>
         <h1 class="mt-8 text-[42px] font-extrabold leading-[1.0] sm:text-8xl lg:text-[104px]">
-          <span class="block overflow-hidden pb-2" data-hero-line><span class="block"><span class="text-brand">Pest-free.</span></span></span>
-          <span class="block overflow-hidden pb-2" data-hero-line><span class="block">Secure.</span></span>
+          <span class="block overflow-hidden pb-2" data-hero-line><span class="block"><span class="text-brand">Secure.</span></span></span>
+          <span class="block overflow-hidden pb-2" data-hero-line><span class="block">Staffed.</span></span>
           <span class="block overflow-hidden pb-2" data-hero-line><span class="block text-white/70">Spotless.</span></span>
         </h1>
-        <p class="lead mt-8 max-w-xl text-lg sm:text-xl" data-hero-fade>Nagpur’s pest control specialists, with verified security guards, professional housekeeping and compliant manpower. One accountable partner for homes, businesses and institutions.</p>
+        <p class="lead mt-8 max-w-xl text-lg sm:text-xl" data-hero-fade>Verified security guards, compliant manpower, professional housekeeping, pest control and complete project management for pools, banquet halls and more. One accountable partner for businesses, institutions and homes.</p>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-hero-fade>
           <a href="#quote" class="btn-brand text-base">{CTA}<Icon name="arrow" class="h-5 w-5" /></a>
-          <a href="#pest-control" class="btn-ghost text-base"><Icon name="bug" class="h-5 w-5 text-brand-300" />Pest control</a>
+          <a href="#services" class="btn-ghost text-base"><Icon name="shield" class="h-5 w-5 text-brand-300" />Our services</a>
         </div>
         <ul class="mt-12 flex flex-wrap items-center gap-3" data-hero-fade aria-label="Registrations and certifications">
           <li class="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-slate-200 backdrop-blur"><span class="icon-ring h-8 w-8"><Icon name="badge" class="h-4 w-4" /></span>ISO 9001:2015</li>
@@ -86,20 +86,20 @@ const badges = [
   </section>
 
   <!-- ═════════ SERVICES ═════════ -->
-  <section data-bot="These are our 4 core services. Tap any card to see what is included." class="section">
+  <section data-bot="These are our 5 services: security, staffing, housekeeping, pest control and project management. Tap any card to see what is included." class="section scroll-mt-24" id="services">
     <div class="wrap">
       <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl" data-reveal>
           <span class="kicker">What we do</span>
-          <h2 class="h-section mt-6">Four services.<br /><span class="text-brand">One accountable partner.</span></h2>
+          <h2 class="h-section mt-6">Five services.<br /><span class="text-brand">One accountable partner.</span></h2>
         </div>
         <p class="lead max-w-md" data-reveal>Choose a single service or combine them into one integrated contract — one supervisor, one invoice, zero headaches.</p>
       </div>
 
-      <div class="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {SERVICES.map((s, i) => (
-          <a href={`/services/${s.slug}/`} class="group relative h-[420px] overflow-hidden rounded-3xl border border-white/10 sm:h-[520px]" data-reveal>
-            <img src={img(s.hero, 900)} srcset={srcset(s.hero, [400, 700, 900, 1200])} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" alt={s.title} class="img-cover transition duration-[1.2s] ease-out group-hover:scale-110" loading="lazy" />
+          <a href={`/services/${s.slug}/`} class={`group relative h-[420px] overflow-hidden rounded-3xl border border-white/10 sm:h-[480px] ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${i === SERVICES.length - 1 ? 'md:col-span-2' : ''}`} data-reveal>
+            <img src={img(s.hero, 900)} srcset={srcset(s.hero, [400, 700, 900, 1200])} sizes="(min-width:1024px) 50vw, (min-width:768px) 50vw, 100vw" alt={s.title} class="img-cover transition duration-[1.2s] ease-out group-hover:scale-110" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/60 to-ink-950/10 transition duration-500 group-hover:via-ink-950/80"></div>
             <div class="absolute inset-0 flex flex-col p-7">
               <div class="flex items-center justify-between">
@@ -124,7 +124,7 @@ const badges = [
 
   <!-- ═════════ STATS BAND ═════════ -->
   <!-- ═════════ PEST CONTROL SPECIALTY ═════════ -->
-  <section class="section relative overflow-hidden" id="pest-control" data-bot="Pest control is our specialty. Book a free inspection and our technician will visit your site.">
+  <section class="section relative overflow-hidden" id="pest-control" data-bot="Need pest control? Book a free inspection and our technician will visit your site.">
     <div class="absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-brand-500/10 blur-[140px]"></div>
     <div class="wrap relative grid items-center gap-14 lg:grid-cols-2">
       <div class="relative gap-4 sm:grid sm:h-[600px] sm:grid-cols-5 sm:grid-rows-6" data-reveal="left">
@@ -140,9 +140,9 @@ const badges = [
       </div>
 
       <div data-reveal="right">
-        <span class="kicker">Our specialty</span>
+        <span class="kicker">Pest control</span>
         <h2 class="h-section mt-5">Pest control that <span class="text-brand">really works.</span></h2>
-        <p class="lead mt-6">Pest control is the heart of Metro. From kitchens and hostels to hospitals, godowns and factories, our technicians find the source, treat it with the right method and come back to check.</p>
+        <p class="lead mt-6">From kitchens and hostels to hospitals, godowns and factories, our technicians find the source, treat it with the right method and come back to check.</p>
 
         <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Pests we treat">
           {['Cockroaches', 'Termites', 'Rats & mice', 'Mosquitoes', 'Bed bugs', 'Ants & lizards'].map((p) => (

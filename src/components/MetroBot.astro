@@ -9,11 +9,12 @@ import { SITE, tel, wa, CTA } from '../data/site';
 const path = Astro.url.pathname;
 // One message per page, shown every time a page opens (desktop and phone).
 const tips: [string, string][] = [
-  ['/services/pest-control', 'You are on Pest Control 🪳 Cockroaches, termites or rats? Book a free inspection with the form on this page.'],
   ['/services/security', 'You are on Security Services 🛡️ Need guards? Tell us the site and shifts in the form. We reply within 24 hours.'],
-  ['/services/housekeeping', 'You are on Housekeeping ✨ Share your area and timings in the form, and we will plan the right team.'],
   ['/services/staffing', 'You are on Manpower & Staffing 👥 Tell us the roles and headcount in the form. We handle payroll, PF and ESIC.'],
-  ['/services', 'All our services are here. Pest control is our specialty. Tap any card to see the details.'],
+  ['/services/housekeeping', 'You are on Housekeeping ✨ Share your area and timings in the form, and we will plan the right team.'],
+  ['/services/pest-control', 'You are on Pest Control 🪳 Cockroaches, termites or rats? Book a free inspection with the form on this page.'],
+  ['/services/project-management', 'You are on Project Management 🏊 Pool, banquet hall or clubhouse? Tell us about the facility in the form.'],
+  ['/services', 'All our services are here: security, staffing, housekeeping, pest control and project management. Tap any card to see the details.'],
   ['/about', 'This is our story 🏢 Scroll down to see our certificates and why clients trust Metro.'],
   ['/clients', 'These organisations trust Metro. Want the same service? Tap me for a free quote.'],
   ['/careers', 'Looking for a job? 👷 Tap “Apply on WhatsApp”. It takes just 1 minute.'],
@@ -24,7 +25,7 @@ const tips: [string, string][] = [
   ['/404', 'Oops, this page is missing. Tap me and I will take you to the right place.'],
 ];
 const pageTip = path === '/' || path === ''
-  ? 'Namaste! 👋 I am Metro Bot. We do pest control, security and housekeeping. Scroll down or tap me to find what you need.'
+  ? 'Namaste! 👋 I am Metro Bot. We do security, staffing, housekeeping, pest control and project management. Scroll down or tap me to find what you need.'
   : (tips.find(([p]) => path.startsWith(p))?.[1] ?? 'Not sure where to go? Tap me and I will guide you.');
 ---
 <div id="metro-bot" class="mbot" data-page-tip={pageTip} hidden>
@@ -35,9 +36,9 @@ const pageTip = path === '/' || path === ''
 
   <nav class="mbot-menu" id="mbot-menu" aria-label="Metro Bot quick menu" hidden>
     <p class="mbot-menu-title">How can I help?</p>
-    <a href="/services/pest-control/#quote"><span>🪳</span>Book pest control</a>
+    <a href="/services/security/#quote"><span>🛡️</span>Hire security guards</a>
     <a href="/contact/#quote"><span>📝</span>{CTA}</a>
-    <a href="/services/"><span>🛡️</span>View our services</a>
+    <a href="/services/"><span>📋</span>View our services</a>
     <a href="/careers/"><span>👷</span>Find a job</a>
     <a href={wa('Hello Metro, I have an enquiry.')} target="_blank" rel="noopener"><span>💬</span>Chat on WhatsApp</a>
     <a href={tel(SITE.phones[0])}><span>📞</span>Call {SITE.phones[0]}</a>

@@ -25,6 +25,7 @@ const ctas: Record<string, { title: string; text: string; wa: string }> = {
   housekeeping: { title: 'Want a cleaner, healthier <span class="text-brand">workplace?</span>', text: 'Share your area and timings. We will plan the right team, machines and checklist for your site.', wa: 'Hello Metro, I would like a quote for Housekeeping Services.' },
   'pest-control': { title: 'Pests troubling <span class="text-brand">your premises?</span>', text: 'Book an inspection. Our technician will identify the problem and recommend a one-time or annual treatment plan.', wa: 'Hello Metro, I would like to book a pest control inspection.' },
   staffing: { title: 'Need the right people, <span class="text-brand">fast?</span>', text: 'Tell us the roles, headcount and start date. We handle sourcing, payroll, PF and ESIC.', wa: 'Hello Metro, I would like a quote for Manpower & Staffing.' },
+  'project-management': { title: 'Running a pool, hall <span class="text-brand">or clubhouse?</span>', text: 'Tell us about the facility and its timings. We will plan one team to run it end to end.', wa: 'Hello Metro, I would like a quote for Project Management.' },
 };
 ---
 <Base title={`${s.title} in Nagpur`} active="services" image={s.hero} description={`${s.short} ${s.intro}`} schema={schema} cta={{ ...ctas[s.slug], href: '#quote' }}>

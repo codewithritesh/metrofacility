@@ -28,7 +28,7 @@ const nav = [
             <div class="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 translate-y-3 pt-4 opacity-0 transition duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <div class="glass grid grid-cols-2 gap-1 bg-ink-900/90 p-2 shadow-2xl shadow-black/50">
                 {SERVICES.map((s) => (
-                  <a href={`/services/${s.slug}/`} class="group/item flex gap-3 rounded-2xl p-4 transition hover:bg-white/[0.06]">
+                  <a href={`/services/${s.slug}/`} class="group/item flex gap-3 rounded-2xl p-4 transition last:col-span-2 hover:bg-white/[0.06]">
                     <span class="icon-ring h-11 w-11 shrink-0"><Icon name={s.icon} class="h-5 w-5" /></span>
                     <span>
                       <span class="block font-display font-semibold text-white">{s.title}</span>

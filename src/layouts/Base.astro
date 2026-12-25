@@ -8,10 +8,10 @@ import { SITE, P } from '../data/site';
 interface Props { title?: string; description?: string; active?: string; image?: string; noindex?: boolean; hideCta?: boolean; cta?: Cta; schema?: object[] }
 const {
   title = '',
-  description = 'Metro Facility Management, Nagpur: pest control specialists (cockroach, termite, rodent, mosquito, bed bug) plus ISO 9001:2015 certified security, housekeeping and manpower services for homes, businesses, hospitals and government.',
+  description = 'Metro Facility Management, Nagpur: ISO 9001:2015 certified security, manpower staffing, housekeeping, pest control and project management (swimming pools, banquet halls, clubhouses) for businesses, hospitals, government and homes.',
   active = '', image = P.guardEntrance, noindex = false, hideCta = false, cta, schema = [],
 } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Pest Control, Security & Housekeeping Services in Nagpur`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Security, Staffing, Housekeeping & Pest Control Services in Nagpur`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 void image;
 const ogImage = SITE.url + '/img/og-image.jpg';
