@@ -63,12 +63,13 @@ else {
 }
 
 // ── Hero intro ──
-// ── Hero background video: small file on phones, HD on bigger screens; never on data-saver or reduced motion ──
+// ── Hero background video: 720p on phones, 1080p/1440p on bigger screens by pixel density; never on data-saver or reduced motion ──
 const heroVideo = $<HTMLVideoElement>('[data-hero-video]');
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 if (heroVideo && !reduce && !saveData) {
   const d = heroVideo.dataset;
-  heroVideo.src = (innerWidth < 768 ? d.srcSm : innerWidth > 1600 ? d.srcLg : d.srcMd) as string;
+  const px = innerWidth * Math.min(devicePixelRatio || 1, 2); // physical pixels, so high-DPI screens get a sharp file
+  heroVideo.src = (innerWidth < 768 ? d.srcSm : px > 2200 ? d.srcLg : d.srcMd) as string;
   heroVideo.addEventListener('playing', () => heroVideo.classList.replace('opacity-0', 'opacity-100'), { once: true });
   heroVideo.play().catch(() => {});
   document.addEventListener('visibilitychange', () => (document.hidden ? heroVideo.pause() : heroVideo.play().catch(() => {})));
